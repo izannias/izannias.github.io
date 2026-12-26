@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ioannis Zannias</title>
 <meta name="description" content="Ioannis Zannias — PhD candidate in Economics at the Athens University of Economics and Business.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ioannis Zannias — PhD Candidate in Economics, AUEB">
+<meta property="og:description" content="Research on the causes and consequences of populism: political economy and applied econometrics.">
+<meta property="og:url" content="https://izannias.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a23b2e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23faf8f4' text-anchor='middle'%3EIZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -230,19 +236,52 @@
     color:var(--rust-dim);
   }
   .contact-value{font-size:15px;}
+
+  /* ── Home extras ── */
+  .home-grid{display:grid;grid-template-columns:1fr 170px;gap:40px;align-items:start;}
+  .home-photo{width:170px;height:170px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);margin-top:44px;}
+  @media(max-width:700px){
+    .home-grid{grid-template-columns:1fr;gap:0;}
+    .home-photo{width:120px;height:120px;margin:0 0 24px;order:-1;}
+  }
+  .home-interests{font-size:14px;color:var(--ink-soft);margin:-12px 0 32px;}
+  .home-interests span{color:var(--ink);font-weight:500;}
+  .home-social{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:14px;}
+  .home-social a{color:var(--ink-soft);font-weight:500;}
+  .home-social a:hover{color:var(--rust);}
+
+  /* ── Research extras ── */
+  .research-intro{color:var(--ink-soft);font-size:15.5px;max-width:62ch;margin-bottom:40px;}
+  .research-intro em{color:var(--ink);}
+  .sub-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rust-dim);margin-bottom:24px;}
+  .paper-links{display:flex;gap:16px;font-size:13.5px;font-weight:500;margin-top:8px;}
+  details.abstract{margin-top:10px;font-size:14.5px;color:var(--ink-soft);}
+  details.abstract summary{cursor:pointer;color:var(--rust);font-weight:500;font-size:13.5px;}
+  details.abstract p{margin-top:8px;max-width:64ch;}
+
+  /* ── Footer ── */
+  footer{max-width:var(--maxw);margin:0 auto;padding:0 28px 40px;font-size:12.5px;color:var(--ink-soft);}
+
+  @media(max-width:600px){
+    .nav-name{display:none;}
+    .nav-inner{justify-content:center;padding:0 16px;}
+    .nav-links{gap:16px;}
+    .nav-links a{font-size:13.5px;}
+    .wrap{padding:40px 20px 72px;}
+  }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <div class="nav-name"><a href="#" onclick="showPage('home')">Ioannis Zannias</a></div>
+    <div class="nav-name"><a href="#home">Ioannis Zannias</a></div>
     <ul class="nav-links">
-      <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
-      <li><a href="#" onclick="showPage('research')" id="nav-research">Research</a></li>
-      <li><a href="#" onclick="showPage('cv')" id="nav-cv">CV</a></li>
-      <li><a href="#" onclick="showPage('teaching')" id="nav-teaching">Teaching</a></li>
-      <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      <li><a href="#home" id="nav-home" class="active">Home</a></li>
+      <li><a href="#research" id="nav-research">Research</a></li>
+      <li><a href="#cv" id="nav-cv">CV</a></li>
+      <li><a href="#teaching" id="nav-teaching">Teaching</a></li>
+      <li><a href="#contact" id="nav-contact">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -250,17 +289,29 @@
 <!-- ── HOME ── -->
 <div class="page active" id="page-home">
   <div class="wrap">
-    <div class="home-hero">
+    <div class="home-hero home-grid">
+     <div>
       <p class="home-eyebrow">PhD Candidate · Department of Economics · AUEB</p>
       <h1 class="home-name">Ioannis Zannias</h1>
       <p class="home-desc">
         I am a PhD candidate at the <strong>Athens University of Economics and Business</strong>, working under the supervision of <strong>Vassilis Sarantides</strong>. My research focuses on the <strong>causes and consequences of populism</strong>, sitting at the intersection of political economy and applied econometrics.
       </p>
+      <p class="home-interests"><span>Research interests:</span> Political Economy · Populism · Electoral Geography · Applied Econometrics</p>
       <div class="home-links">
-        <a href="#" class="btn btn-primary" onclick="showPage('research')">Research</a>
-        <a href="#" class="btn btn-secondary" onclick="showPage('cv')">Curriculum Vitae</a>
-        <a href="#" class="btn btn-secondary" onclick="showPage('contact')">Contact</a>
+        <a href="#research" class="btn btn-primary">Research</a>
+        <a href="#cv" class="btn btn-secondary">Curriculum Vitae</a>
+        <a href="#contact" class="btn btn-secondary">Contact</a>
       </div>
+      <div class="home-social">
+        <a href="mailto:ioa.zannias@aueb.gr">Email</a>
+        <a href="https://github.com/izannias" target="_blank" rel="noopener">GitHub</a>
+        <!-- <a href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener">Google Scholar</a> -->
+        <!-- <a href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">ORCID</a> -->
+        <a href="https://www.linkedin.com/in/ioannis-zannias-430022276/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="CV_Zannias_public.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+     </div>
+     <img src="photo.jpg" alt="Ioannis Zannias" class="home-photo" width="170" height="170">
     </div>
   </div>
 </div>
@@ -271,26 +322,49 @@
     <h2 class="section-title">Research</h2>
     <div class="section-rule"></div>
 
-    <div class="paper-item">
-      <p class="paper-title">Populism: Causes and Consequences</p>
-      <p class="paper-meta">PhD Dissertation · Supervisor: Vassilis Sarantides, AUEB</p>
-      <div class="tag-row">
-        <span class="tag">Political Economy</span>
-        <span class="tag">Populism</span>
-        <span class="tag">Applied Econometrics</span>
-      </div>
-    </div>
+    <p class="research-intro">
+      My dissertation, <em>Populism: Causes and Consequences</em>, supervised by Vassilis Sarantides, studies why populist parties gain ground and what happens once they do. The projects below form its building blocks.
+    </p>
 
-    <div class="section-rule" style="margin-top:40px;margin-bottom:28px;"></div>
-    <p style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rust-dim);margin-bottom:24px;">Work in Progress</p>
+    <p class="sub-title">Work in Progress</p>
 
     <div class="paper-item">
-      <p class="paper-title">The Rise of Populist Voting in Greece: Evidence from 6,125 Localities, 2012–2023</p>
+      <p class="paper-title">The Rise of Populist Voting in Greece: Evidence from 6,125 Pre-Kapodistrian Units, 2012–2023</p>
+      <p class="paper-meta" style="margin-bottom:4px;">with <strong style="color:var(--ink);font-weight:500;">Vassilis Sarantides</strong></p>
+      <!-- Abstract: remove the comment marks and add 2–3 sentences
+      <details class="abstract">
+        <summary>Abstract</summary>
+        <p>...</p>
+      </details>
+      -->
       <div class="tag-row">
         <span class="tag">Populism</span>
         <span class="tag">Electoral Geography</span>
         <span class="tag">Panel Data</span>
         <span class="tag">Greece</span>
+      </div>
+    </div>
+
+    <div class="paper-item">
+      <p class="paper-title">What Drives Populist Voting? A Meta-Analysis</p>
+      <p class="paper-meta" style="margin-bottom:4px;">with <strong style="color:var(--ink);font-weight:500;">Vassilis Sarantides</strong></p>
+      <p class="paper-meta">A quantitative synthesis of the empirical literature on the economic and cultural drivers of populist and far-right voting, comparing evidence from aggregate (census) and individual (survey) data across countries and over time.</p>
+      <div class="tag-row">
+        <span class="tag">Meta-Analysis</span>
+        <span class="tag">Populism</span>
+        <span class="tag">Far Right</span>
+        <span class="tag">Economic vs Cultural Insecurity</span>
+      </div>
+    </div>
+
+    <div class="section-rule" style="margin-top:40px;margin-bottom:28px;"></div>
+    <p class="sub-title">Master's Thesis</p>
+
+    <div class="paper-item">
+      <p class="paper-title">Determinants of Anti-Establishment Votes in Greece</p>
+      <p class="paper-meta">MSc in Economics, Athens University of Economics and Business, 2025</p>
+      <div class="paper-links">
+        <a href="https://pyxida.aueb.gr/files/3083f1c1-fe2d-4749-9434-5d4b8cf26530/download/Zannias_2025.pdf" target="_blank" rel="noopener">PDF</a>
       </div>
     </div>
   </div>
@@ -318,7 +392,7 @@
           <div>
             <p class="t-role">MSc in Economics</p>
             <p class="t-org">Athens University of Economics and Business</p>
-            <p class="t-detail">Thesis: <a href="https://pyxida.aueb.gr/files/3083f1c1-fe2d-4749-9434-5d4b8cf26530/download/Zannias_2025.pdf" target="_blank">"Determinants of Anti-Establishment Votes in Greece"</a></p>
+            <p class="t-detail">Thesis: <a href="https://pyxida.aueb.gr/files/3083f1c1-fe2d-4749-9434-5d4b8cf26530/download/Zannias_2025.pdf" target="_blank" rel="noopener">"Determinants of Anti-Establishment Votes in Greece"</a></p>
           </div>
         </li>
         <li class="t-item">
@@ -335,19 +409,11 @@
       <p class="cv-section-title">Experience</p>
       <ul class="t-list">
         <li class="t-item">
-          <span class="t-date">Sep 2026 — Present</span>
-          <div>
-            <p class="t-role">Teaching Assistant</p>
-            <p class="t-org">Athens University of Economics and Business</p>
-            <p class="t-detail">Undergraduate course: Microeconomics I</p>
-          </div>
-        </li>
-        <li class="t-item">
           <span class="t-date">Feb 2026 — Present</span>
           <div>
             <p class="t-role">Teaching Assistant</p>
             <p class="t-org">Athens University of Economics and Business</p>
-            <p class="t-detail">Undergraduate course: Time Series and Forecasting</p>
+            <p class="t-detail">Undergraduate courses: Macroeconomics II; Microeconomics I; Time Series Analysis and Forecasting · <a href="#teaching">details</a></p>
           </div>
         </li>
         <li class="t-item">
@@ -377,7 +443,7 @@
 
     <div class="cv-section">
       <p class="cv-section-title">Skills</p>
-      <p style="font-size:14.5px;color:var(--ink-soft);"><strong style="color:var(--ink);">Software:</strong> Python, MATLAB, R, Stata, LaTeX</p>
+      <p style="font-size:14.5px;color:var(--ink-soft);"><strong style="color:var(--ink);">Software:</strong> Stata, Python, R, MATLAB, LaTeX, ArcMap (GIS)</p>
       <p style="font-size:14.5px;color:var(--ink-soft);margin-top:8px;"><strong style="color:var(--ink);">Languages:</strong> Greek (native), English (fluent)</p>
     </div>
 
@@ -393,14 +459,20 @@
 
     <div class="teach-item">
       <p class="teach-role">Teaching Assistant</p>
+      <p class="teach-course">Macroeconomics II — Undergraduate course, Department of Economics, AUEB</p>
+      <p class="teach-date">November 2026 – Present</p>
+    </div>
+
+    <div class="teach-item">
+      <p class="teach-role">Teaching Assistant</p>
       <p class="teach-course">Microeconomics I — Undergraduate course, Department of Economics, AUEB</p>
       <p class="teach-date">September 2026 – Present</p>
     </div>
 
     <div class="teach-item">
       <p class="teach-role">Teaching Assistant</p>
-      <p class="teach-course">Time Series and Forecasting — Undergraduate course, Department of Economics, AUEB</p>
-      <p class="teach-date">February 2026 – Present</p>
+      <p class="teach-course">Time Series Analysis and Forecasting — Undergraduate course, Department of Economics, AUEB</p>
+      <p class="teach-date">February 2026 – September 2026</p>
     </div>
   </div>
 </div>
@@ -413,29 +485,40 @@
     <ul class="contact-list">
       <li>
         <span class="contact-label">Email</span>
-        <span class="contact-value"><a href="mailto:gianniszecon@gmail.com">gianniszecon@gmail.com</a></span>
+        <span class="contact-value"><a href="mailto:ioa.zannias@aueb.gr">ioa.zannias@aueb.gr</a><br><a href="mailto:gianniszecon@gmail.com">gianniszecon@gmail.com</a></span>
       </li>
       <li>
         <span class="contact-label">Institution</span>
         <span class="contact-value">Department of Economics<br>Athens University of Economics and Business</span>
       </li>
       <li>
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value"><a href="https://www.linkedin.com/in/ioannis-zannias-430022276/" target="_blank" rel="noopener">linkedin.com/in/ioannis-zannias</a></span>
+      </li>
+      <li>
         <span class="contact-label">CV</span>
-        <span class="contact-value"><a href="CV_Zannias_public.pdf" target="_blank">Download PDF</a></span>
+        <span class="contact-value"><a href="CV_Zannias_public.pdf" target="_blank" rel="noopener">Download PDF</a></span>
       </li>
     </ul>
   </div>
 </div>
 
+<footer>© 2026 Ioannis Zannias · Last updated: December 2026</footer>
+
 <script>
+var PAGES = ['home', 'research', 'cv', 'teaching', 'contact'];
 function showPage(name) {
+  if (PAGES.indexOf(name) === -1) name = 'home';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   document.getElementById('nav-' + name).classList.add('active');
+  document.title = name === 'home' ? 'Ioannis Zannias' : 'Ioannis Zannias · ' + document.getElementById('nav-' + name).textContent;
   window.scrollTo(0, 0);
-  return false;
 }
+function route() { showPage(location.hash.replace('#', '') || 'home'); }
+window.addEventListener('hashchange', route);
+route();
 </script>
 
 </body>
