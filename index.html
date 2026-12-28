@@ -88,14 +88,15 @@
   }
 
   /* ── Pages ── */
-  .page{display:none;}
-  .page.active{display:block;}
+  html{scroll-behavior:smooth;}
+  .page{display:block;scroll-margin-top:var(--nav-h);}
+  .page + .page .wrap{padding-top:24px;}
 
   /* ── Wrap ── */
   .wrap{
     max-width:var(--maxw);
     margin:0 auto;
-    padding:64px 28px 100px;
+    padding:56px 28px 32px;
   }
 
   /* ── Home ── */
@@ -279,21 +280,20 @@
   <div class="nav-inner">
     <div class="nav-name"><a href="#home">Ioannis Zannias</a></div>
     <ul class="nav-links">
-      <li><a href="#home" id="nav-home" class="active">Home</a></li>
+      <li><a href="#home" id="nav-home" class="active">About</a></li>
       <li><a href="#research" id="nav-research">Research</a></li>
-      <li><a href="#cv" id="nav-cv">CV</a></li>
       <li><a href="#teaching" id="nav-teaching">Teaching</a></li>
+      <li><a href="#cv" id="nav-cv">CV</a></li>
       <li><a href="#contact" id="nav-contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <!-- ── HOME ── -->
-<div class="page active" id="page-home">
+<div class="page" id="home">
   <div class="wrap">
     <div class="home-hero home-grid">
      <div>
-      <p class="home-eyebrow">PhD Candidate · Department of Economics · AUEB</p>
       <h1 class="home-name">Ioannis Zannias</h1>
       <p class="home-desc">
         I am a PhD candidate at the <strong>Athens University of Economics and Business</strong>, working under the supervision of <strong>Vassilis Sarantides</strong>. My research focuses on the <strong>causes and consequences of populism</strong>, sitting at the intersection of political economy and applied econometrics.
@@ -319,14 +319,10 @@
 </div>
 
 <!-- ── RESEARCH ── -->
-<div class="page" id="page-research">
+<div class="page" id="research">
   <div class="wrap">
     <h2 class="section-title">Research</h2>
     <div class="section-rule"></div>
-
-    <p class="research-intro">
-      My dissertation, <em>Populism: Causes and Consequences</em>, supervised by Vassilis Sarantides, studies why populist parties gain ground and what happens once they do. The projects below form its building blocks.
-    </p>
 
     <p class="sub-title">Work in Progress</p>
 
@@ -361,8 +357,34 @@
   </div>
 </div>
 
+<!-- ── TEACHING ── -->
+<div class="page" id="teaching">
+  <div class="wrap">
+    <h2 class="section-title">Teaching</h2>
+    <div class="section-rule"></div>
+
+    <div class="teach-item">
+      <p class="teach-role">Teaching Assistant</p>
+      <p class="teach-course">Macroeconomics II — Undergraduate course, Department of Economics, AUEB</p>
+      <p class="teach-date">November 2026 – Present</p>
+    </div>
+
+    <div class="teach-item">
+      <p class="teach-role">Teaching Assistant</p>
+      <p class="teach-course">Microeconomics I — Undergraduate course, Department of Economics, AUEB</p>
+      <p class="teach-date">September 2026 – Present</p>
+    </div>
+
+    <div class="teach-item">
+      <p class="teach-role">Teaching Assistant</p>
+      <p class="teach-course">Time Series Analysis and Forecasting — Undergraduate course, Department of Economics, AUEB</p>
+      <p class="teach-date">February 2026 – September 2026</p>
+    </div>
+  </div>
+</div>
+
 <!-- ── CV ── -->
-<div class="page" id="page-cv">
+<div class="page" id="cv">
   <div class="wrap">
     <h2 class="section-title">Curriculum Vitae</h2>
     <div class="section-rule"></div>
@@ -398,14 +420,6 @@
     <div class="cv-section">
       <p class="cv-section-title">Experience</p>
       <ul class="t-list">
-        <li class="t-item">
-          <span class="t-date">Feb 2026 — Present</span>
-          <div>
-            <p class="t-role">Teaching Assistant</p>
-            <p class="t-org">Athens University of Economics and Business</p>
-            <p class="t-detail">Undergraduate courses: Macroeconomics II; Microeconomics I; Time Series Analysis and Forecasting · <a href="#teaching">details</a></p>
-          </div>
-        </li>
         <li class="t-item">
           <span class="t-date">May 2025 — Present</span>
           <div>
@@ -445,34 +459,8 @@
   </div>
 </div>
 
-<!-- ── TEACHING ── -->
-<div class="page" id="page-teaching">
-  <div class="wrap">
-    <h2 class="section-title">Teaching</h2>
-    <div class="section-rule"></div>
-
-    <div class="teach-item">
-      <p class="teach-role">Teaching Assistant</p>
-      <p class="teach-course">Macroeconomics II — Undergraduate course, Department of Economics, AUEB</p>
-      <p class="teach-date">November 2026 – Present</p>
-    </div>
-
-    <div class="teach-item">
-      <p class="teach-role">Teaching Assistant</p>
-      <p class="teach-course">Microeconomics I — Undergraduate course, Department of Economics, AUEB</p>
-      <p class="teach-date">September 2026 – Present</p>
-    </div>
-
-    <div class="teach-item">
-      <p class="teach-role">Teaching Assistant</p>
-      <p class="teach-course">Time Series Analysis and Forecasting — Undergraduate course, Department of Economics, AUEB</p>
-      <p class="teach-date">February 2026 – September 2026</p>
-    </div>
-  </div>
-</div>
-
 <!-- ── CONTACT ── -->
-<div class="page" id="page-contact">
+<div class="page" id="contact">
   <div class="wrap">
     <h2 class="section-title">Contact</h2>
     <div class="section-rule"></div>
@@ -500,19 +488,24 @@
 <footer>© 2026 Ioannis Zannias · Last updated: December 2026</footer>
 
 <script>
-var PAGES = ['home', 'research', 'cv', 'teaching', 'contact'];
-function showPage(name) {
-  if (PAGES.indexOf(name) === -1) name = 'home';
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+var SECTIONS = ['home', 'research', 'teaching', 'cv', 'contact'];
+function setActive(name) {
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  document.getElementById('page-' + name).classList.add('active');
-  document.getElementById('nav-' + name).classList.add('active');
-  document.title = name === 'home' ? 'Ioannis Zannias' : 'Ioannis Zannias · ' + document.getElementById('nav-' + name).textContent;
-  window.scrollTo(0, 0);
+  var link = document.getElementById('nav-' + name);
+  if (link) link.classList.add('active');
 }
-function route() { showPage(location.hash.replace('#', '') || 'home'); }
-window.addEventListener('hashchange', route);
-route();
+function onScroll() {
+  var current = 'home';
+  var offset = window.innerHeight * 0.35;
+  SECTIONS.forEach(function (n) {
+    var el = document.getElementById(n);
+    if (el && el.getBoundingClientRect().top <= offset) current = n;
+  });
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contact';
+  setActive(current);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 </script>
 
 </body>
